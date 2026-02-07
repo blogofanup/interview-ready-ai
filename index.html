@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewReady AI - Get Interview Calls Faster</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Defer loading of script -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span>InterviewReady AI</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="nav-links desktop-only">
+                <a href="#products">Resume Kits</a>
+                <a href="#bundle">Bundles</a>
+                <a href="#how-it-works">How it Works</a>
+                
+                <!-- Auth Buttons -->
+                <div id="auth-desktop" class="auth-buttons">
+                    <button onclick="openAuthModal('login')" class="btn-login">Log In</button>
+                    <button onclick="openAuthModal('signup')" class="btn-signup">Sign Up</button>
+                </div>
+                <div id="user-desktop" class="user-menu hidden">
+                    <span id="user-name-display"></span>
+                    <button onclick="logout()" class="btn-logout">Logout</button>
+                </div>
+
+                <button onclick="toggleCart()" class="cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-badge-desktop" class="badge hidden">0</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-controls mobile-only">
+                <button onclick="toggleCart()" class="cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-badge-mobile" class="badge dot hidden"></span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="menu-btn">
+                    <i id="menu-icon" data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="#products" onclick="toggleMobileMenu()">Resume Kits</a>
+            <a href="#bundle" onclick="toggleMobileMenu()">Bundles</a>
+            <a href="#how-it-works" onclick="toggleMobileMenu()">How it Works</a>
+            <div class="mobile-auth-divider"></div>
+            <div id="auth-mobile">
+                <a href="#" onclick="openAuthModal('login'); toggleMobileMenu()">Log In</a>
+                <a href="#" onclick="openAuthModal('signup'); toggleMobileMenu()">Sign Up</a>
+            </div>
+            <div id="user-mobile" class="hidden">
+                <span class="mobile-user-name"></span>
+                <a href="#" onclick="logout(); toggleMobileMenu()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="trust-badge">
+                <i data-lucide="star" class="star-icon"></i>
+                Trusted by 10,000+ Indian Job Seekers
+            </div>
+            <h1>Get Interview Calls <span class="highlight">Faster.</span></h1>
+            <p class="hero-subtitle">
+                Skip the confusion. Use our AI-powered, recruiter-ready resumes, answers, and scripts to land your dream job in India.
+            </p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">Shop Tools</a>
+                <a href="#bundle" class="btn btn-outline">View Bundle Offer</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pain Points Section -->
+    <section class="pain-points">
+        <div class="container">
+            <div class="points-grid">
+                <div class="point-card">
+                    <div class="icon-circle">
+                        <i data-lucide="x"></i>
+                    </div>
+                    <div class="point-text">
+                        <h3>No Replies?</h3>
+                        <p>Your resume isn't passing the ATS scan.</p>
+                    </div>
+                </div>
+                <div class="point-card">
+                    <div class="icon-circle">
+                        <i data-lucide="x"></i>
+                    </div>
+                    <div class="point-text">
+                        <h3>Nervous?</h3>
+                        <p>Don't know what to say in the interview.</p>
+                    </div>
+                </div>
+                <div class="point-card">
+                    <div class="icon-circle">
+                        <i data-lucide="x"></i>
+                    </div>
+                    <div class="point-text">
+                        <h3>Hidden?</h3>
+                        <p>Recruiters can't find you on LinkedIn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything You Need to Get Hired</h2>
+                <p>Professional tools designed to bypass ATS bots and impress hiring managers.</p>
+            </div>
+            
+            <div id="product-grid" class="product-grid">
+                <!-- JavaScript will inject products here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Section -->
+    <section id="bundle" class="bundle-section">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="container">
+            <div class="bundle-card">
+                <div class="bundle-info">
+                    <div class="bundle-tag">BEST VALUE - SAVE 40%</div>
+                    <h2>All-in-One Job Seeker Bundle</h2>
+                    <p>Get every tool in our store. From resume creation to salary negotiation scripts. The complete toolkit to get you hired.</p>
+                    <ul class="bundle-list">
+                        <li><i data-lucide="check"></i>AI Resume Kit (₹499)</li>
+                        <li><i data-lucide="check"></i>Cover Letter Generator (₹299)</li>
+                        <li><i data-lucide="check"></i>LinkedIn Optimization Kit (₹399)</li>
+                        <li><i data-lucide="check"></i>Interview Answer Vault (₹599)</li>
+                        <li><i data-lucide="check"></i>Job Outreach Scripts (₹349)</li>
+                    </ul>
+                </div>
+                
+                <div class="bundle-pricing">
+                    <div class="old-price">Total Value: <span>₹2145</span></div>
+                    <div class="new-price">₹1299</div>
+                    <button onclick="addBundleToCart()" class="btn btn-gradient">Get The Complete Bundle</button>
+                    <p class="meta-text">Instant Download • Lifetime Access</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number blue">1</div>
+                    <h3>Choose Your Toolkit</h3>
+                    <p>Select the individual kit you need or grab the full bundle for maximum impact.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number teal">2</div>
+                    <h3>Instant Download</h3>
+                    <p>Get immediate access to files, templates, and guides via email after purchase.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number purple">3</div>
+                    <h3>Apply with Confidence</h3>
+                    <p>Use our recruiter-approved formats to get more replies and ace your interviews.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container faq-container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>How do I receive the files?</h3>
+                    <p>Instantly! As soon as your payment is processed, you'll receive an email with a download link to all your assets.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Are these suitable for Indian recruiters?</h3>
+                    <p>Yes, 100%. Our templates and scripts are designed specifically for the Indian job market standards and ATS systems used by Indian MNCs.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do I need design software?</h3>
+                    <p>No. All resume and cover letter templates are fully editable in Microsoft Word and Google Docs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <span class="brand-name">InterviewReady AI</span>
+                <p>Helping students and professionals in India land their dream jobs with AI-optimized tools and strategies.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Resume Templates</a></li>
+                    <li><a href="#">Cover Letters</a></li>
+                    <li><a href="#">LinkedIn Optimizer</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 InterviewReady AI. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay hidden" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar closed">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()" class="close-cart-btn">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="cart-items">
+            <!-- Cart items injected here -->
+        </div>
+
+        <div id="cart-footer" class="cart-footer hidden">
+            <div class="cart-total-row">
+                <p>Subtotal</p>
+                <p id="cart-total">₹0</p>
+            </div>
+            <p class="cart-note">Instant digital download via email.</p>
+            <button class="btn btn-primary btn-block">
+                Checkout Securely <i data-lucide="arrow-right" style="margin-left: 8px; width: 18px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-overlay hidden">
+        <div class="auth-modal-content">
+            <button class="auth-close-btn" onclick="closeAuthModal()">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <!-- Login Form -->
+            <div id="login-view" class="auth-view">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Login to access your tools.</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a onclick="switchAuthMode('signup')">Sign Up</a></p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup-view" class="auth-view hidden">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Get started with your career prep.</p>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a onclick="switchAuthMode('login')">Log In</a></p>
+            </div>
+
+            <!-- Verify Email Form -->
+            <div id="verify-view" class="auth-view hidden">
+                <div class="verify-icon">
+                    <i data-lucide="mail"></i>
+                </div>
+                <h2>Verify Email</h2>
+                <p class="auth-subtitle">We sent a verification code to <br><b id="verify-email-display"></b></p>
+                <form onsubmit="handleVerify(event)">
+                    <div class="form-group">
+                        <label>Verification Code</label>
+                        <input type="text" id="verify-code-input" required placeholder="123456" maxlength="6" style="letter-spacing: 4px; text-align: center; font-size: 1.25rem;">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Verify & Login</button>
+                </form>
+                <p class="auth-switch"><a onclick="switchAuthMode('signup')">Change Email</a></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i data-lucide="check"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+</body>
+</html>
